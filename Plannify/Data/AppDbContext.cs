@@ -1,11 +1,9 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Plannify.Domain.Entities;
 
 namespace Plannify.Data;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<Department> Departments { get; set; }
     public DbSet<AcademicYear> AcademicYears { get; set; }
@@ -21,6 +19,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        // =========================
+        // TIMETABLE SLOT CONFIG
+        // =========================
+
+        builder.Entity<TimetableSlot>()
+            .Property(x => x.StartTime)
+            .HasConversion(
+                v => v.ToTimeSpan(),
+                v => TimeOnly.FromTimeSpan(v)
+            );
+
+        builder.Entity<TimetableSlot>()
+            .Property(x => x.EndTime)
+            .HasConversion(
+                v => v.ToTimeSpan(),
+                v => TimeOnly.FromTimeSpan(v)
+            );
+
+        builder.Entity<TimetableSlot>()
+            .Property(x => x.Day)
+            .HasMaxLength(10)
+            .IsRequired();
+
+        // =========================
+        // RELATIONSHIPS
+        // =========================
 
         builder.Entity<TimetableSlot>()
             .HasOne(t => t.Teacher)
@@ -46,6 +71,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .HasForeignKey(t => t.RoomId)
             .OnDelete(DeleteBehavior.SetNull);
 
+        // =========================
+        // SUBSTITUTIONS
+        // =========================
+
         builder.Entity<Substitution>()
             .HasOne(s => s.OriginalTeacher)
             .WithMany()
@@ -57,6 +86,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .WithMany()
             .HasForeignKey(s => s.SubstituteTeacherId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // =========================
+        // INDEXES
+        // =========================
 
         builder.Entity<Teacher>()
             .HasIndex(t => t.EmployeeCode)
@@ -70,4 +103,3 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
             .HasIndex(a => a.IsActive);
     }
 }
-

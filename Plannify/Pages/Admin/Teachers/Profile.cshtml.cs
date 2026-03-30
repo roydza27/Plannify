@@ -8,7 +8,6 @@ using Plannify.Domain.Entities;
 
 namespace Plannify.Pages.Admin.Teachers;
 
-[Authorize(Roles = "Admin")]
 public class ProfileModel : PageModel
 {
     private readonly ITeacherService _teacherService;

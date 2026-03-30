@@ -13,7 +13,6 @@ namespace Plannify.Pages.Admin.Departments;
 /// ✅ Only presentation concerns
 /// ✅ Delegates to application service
 /// </summary>
-[Authorize]
 public class IndexModel : PageModel
 {
     private readonly IDepartmentService _departmentService;

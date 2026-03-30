@@ -10,7 +10,6 @@ using System.Text.Json;
 
 namespace Plannify.Pages.Admin.Substitutions;
 
-[Authorize(Roles = "Admin")]
 public class IndexModel : PageModel
 {
     private readonly AppDbContext _context;

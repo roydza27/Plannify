@@ -10,7 +10,6 @@ using Plannify.Services;
 
 namespace Plannify.Pages.Admin.Timetable;
 
-[Authorize]
 public class ByClassModel : PageModel
 {
     private readonly AppDbContext _context;

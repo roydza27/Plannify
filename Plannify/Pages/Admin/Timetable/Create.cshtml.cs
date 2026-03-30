@@ -10,7 +10,6 @@ using System.Text.Json;
 
 namespace Plannify.Pages.Admin.Timetable;
 
-[Authorize]
 public class CreateModel : PageModel
 {
     private readonly AppDbContext _context;

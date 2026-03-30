@@ -6,7 +6,6 @@ using Plannify.Application.DTOs;
 
 namespace Plannify.Pages.Admin.Classes;
 
-[Authorize(Roles = "Admin")]
 public class IndexModel : PageModel
 {
     private readonly IClassBatchService _classBatchService;

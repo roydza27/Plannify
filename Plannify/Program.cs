@@ -9,19 +9,17 @@ using Plannify.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ============════════════════════════════════════════════════
-// CLEAN ARCHITECTURE DEPENDENCY INJECTION SETUP
-// ============════════════════════════════════════════════════
+// ============ CLEAN ARCHITECTURE SETUP ============
 
-// Set QuestPDF community license
+// QuestPDF
 QuestPDF.Settings.License = LicenseType.Community;
 
-// ✅ INFRASTRUCTURE LAYER: Database & Persistence
+// DB
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
 
-// ✅ REPOSITORIES: Data access abstractions
+// Repositories
 builder.Services.AddScoped<ITeacherRepository, TeacherRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddScoped<IRoomRepository, RoomRepository>();
@@ -34,7 +32,7 @@ builder.Services.AddScoped<ITimetableRepository, TimetableRepository>();
 builder.Services.AddScoped<ISubstitutionRepository, SubstitutionRepository>();
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
-// ✅ APPLICATION LAYER: Business logic services
+// Services
 builder.Services.AddScoped<ITeacherService, TeacherService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IRoomService, RoomService>();
@@ -45,15 +43,14 @@ builder.Services.AddScoped<IAcademicYearService, AcademicYearService>();
 builder.Services.AddScoped<ITimetableSlotService, TimetableSlotService>();
 builder.Services.AddScoped<ITimetableService, TimetableService>();
 builder.Services.AddScoped<ISubstitutionService, SubstitutionService>();
-// TODO: Add other services here as you migrate them
 
-// ✅ INFRASTRUCTURE SERVICES: External services (still being refactored)
+// Infra services
 builder.Services.AddScoped<AuditService>();
 builder.Services.AddScoped<IConflictDetectorService, ConflictDetector>();
 builder.Services.AddScoped<PdfExportService>();
 builder.Services.AddScoped<ISchedulingService, SchedulingService>();
 
-// ✅ AUTOMAPPER: For DTO mapping
+// AutoMapper
 builder.Services.AddAutoMapper(
     typeof(TeacherMappingProfile),
     typeof(DepartmentMappingProfile),
@@ -67,30 +64,18 @@ builder.Services.AddAutoMapper(
     typeof(SubstitutionMappingProfile)
 );
 
-// ✅ AUTHENTICATION & AUTHORIZATION
-builder.Services.AddAuthentication(Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/Account/Login";
-        options.LogoutPath = "/Account/Logout";
-        options.AccessDeniedPath = "/Account/AccessDenied";
-        options.ExpireTimeSpan = TimeSpan.FromDays(7);
-        options.SlidingExpiration = true;
-    });
+// builder.Services.AddAuthentication(...)
+// builder.Services.AddAuthorizationBuilder()
 
-builder.Services.AddAuthorizationBuilder()
-    .AddPolicy("Admin", policy => policy.RequireRole("Admin"))
-    .AddPolicy("User", policy => policy.RequireAuthenticatedUser());
-
-// ✅ PRESENTATION LAYER
+// Razor
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 
-// ============════════════════════════════════════════════════
+// ================================================
 
 var app = builder.Build();
 
-// Database initialization
+// DB init
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -107,7 +92,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
+
+// app.UseAuthentication();
+// app.UseAuthorization();
+
 app.MapRazorPages();
+
 app.Run();

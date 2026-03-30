@@ -12,4 +12,9 @@ public interface ISchedulingService
     /// Generate an optimized timetable for the specified criteria
     /// </summary>
     Task<SchedulingResult> GenerateTimetableAsync(SchedulingRequest request);
+
+    /// <summary>
+    /// Validate an existing timetable for constraint violations
+    /// </summary>
+    Task<SchedulingResult> ValidateTimetableAsync(int semesterId);
 }
