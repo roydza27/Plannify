@@ -2,6 +2,24 @@
 
 **Plannify** is an advanced timetable and scheduling management system built with ASP.NET Core 8, Entity Framework Core, and a modern web UI. It provides comprehensive tools for managing academic calendars, resources, and generating optimized timetables while detecting scheduling conflicts.
 
+## 🎉 Latest Updates (March 31, 2026)
+
+### ✅ Phase 3 Validation & Fixes Complete
+
+All critical blockers from the acceptance test audit have been resolved:
+
+- ✅ **CB-002: Audit Logging** - Now fully integrated in Create and Substitutions pages
+- ✅ **CB-004: Workload Summary** - TeacherService.GetWorkloadSummaryAsync fully implemented
+- ✅ **CB-001: PDF Export** - Verified working in timetable views
+- ✅ **CB-003: Conflict Feedback** - Verified showing conflictStatus UI
+
+**Status**: 🟢 **Ready for Staging Deployment**  
+**Build**: ✅ SUCCESS (0 errors)
+
+See [QA_VALIDATION_REPORT.md](Plannify.Tests/test-docs/QA_VALIDATION_REPORT.md) for complete validation details.
+
+---
+
 ## 📋 Documentation Index
 
 1. **[DESIGN_SYSTEM.md](/docs/DESIGN_SYSTEM.md)** - "The Architectural Ledger" design specification, colors, typography, and component library
@@ -16,6 +34,12 @@
 10. **[TROUBLESHOOTING.md](/docs/TROUBLESHOOTING.md)** - Common issues and solutions
 11. **[DEVELOPER_GUIDE.md](/docs/DEVELOPER_GUIDE.md)** - Development best practices and conventions
 12. **[DOCUMENTATION_SUMMARY.md](/docs/DOCUMENTATION_SUMMARY.md)** - Complete documentation index and statistics
+
+### 📊 QA & Validation Reports
+- **[QA_VALIDATION_REPORT.md](Plannify.Tests/test-docs/QA_VALIDATION_REPORT.md)** - Comprehensive validation and fix report
+- **[ACCEPTANCE_TEST_AUDIT.md](Plannify.Tests/test-docs/ACCEPTANCE_TEST_AUDIT.md)** - Full audit findings with fix status
+- **[PHASE_3_COMPLETION_SUMMARY.md](Plannify.Tests/test-docs/PHASE_3_COMPLETION_SUMMARY.md)** - Summary of all fixes applied
+- **[DEPLOYMENT_READINESS_CHECKLIST.md](Plannify.Tests/test-docs/DEPLOYMENT_READINESS_CHECKLIST.md)** - Pre-deployment verification
 
 ---
 

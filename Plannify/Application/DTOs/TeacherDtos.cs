@@ -61,3 +61,18 @@ public class TeacherSummaryDto
     public string Initials { get; set; } = string.Empty;
     public bool IsActive { get; set; }
 }
+
+/// <summary>
+/// Workload summary DTO for dashboard displays
+/// Shows teacher workload metrics for a semester
+/// </summary>
+public class TeacherWorkloadSummaryDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public int MaxHours { get; set; }
+    public decimal AssignedHours { get; set; }
+    public decimal WorkloadPercentage { get; set; }
+    public string Status { get; set; } = "Green"; // Green, Orange, Red
+    public int TimetableSlotsCount { get; set; }
+}

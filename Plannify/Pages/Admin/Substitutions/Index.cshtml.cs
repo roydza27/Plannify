@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Plannify.Application.Contracts;
 using Plannify.Data;
 using Plannify.Domain.Entities;
+using Plannify.Services;
 using System.Text.Json;
 
 namespace Plannify.Pages.Admin.Substitutions;
@@ -15,12 +16,14 @@ public class IndexModel : PageModel
     private readonly AppDbContext _context;
     private readonly ISubstitutionService _substitutionService;
     private readonly ITimetableSlotService _timetableSlotService;
+    private readonly AuditService _auditService;
 
-    public IndexModel(AppDbContext context, ISubstitutionService substitutionService, ITimetableSlotService timetableSlotService)
+    public IndexModel(AppDbContext context, ISubstitutionService substitutionService, ITimetableSlotService timetableSlotService, AuditService auditService)
     {
         _context = context;
         _substitutionService = substitutionService;
         _timetableSlotService = timetableSlotService;
+        _auditService = auditService;
     }
 
     [BindProperty]
@@ -171,19 +174,19 @@ public class IndexModel : PageModel
         _context.Substitutions.Add(substitution);
         await _context.SaveChangesAsync();
 
-        // TODO: Add audit logging via service
-        // await _auditService.LogAsync(
-        //     "CREATE",
-        //     "SubstitutionRecord",
-        //     substitution.Id.ToString(),
-        //     null,
-        //     JsonSerializer.Serialize(new
-        //     {
-        //         substitution.Date,
-        //         Original = Input.AbsentTeacherId,
-        //         Substitute = Input.SubstituteTeacherId,
-        //         substitution.Reason
-        //     }));
+        // Audit logging
+        await _auditService.LogAsync(
+            "CREATE",
+            "SubstitutionRecord",
+            substitution.Id.ToString(),
+            null,
+            JsonSerializer.Serialize(new
+            {
+                substitution.Date,
+                Original = Input.AbsentTeacherId,
+                Substitute = Input.SubstituteTeacherId,
+                substitution.Reason
+            }));
 
         TempData["Success"] = "Substitution recorded.";
         return RedirectToPage();
@@ -201,13 +204,13 @@ public class IndexModel : PageModel
         _context.Substitutions.Remove(substitution);
         await _context.SaveChangesAsync();
 
-        // TODO: Add audit logging via service
-        // await _auditService.LogAsync(
-        //     "DELETE",
-        //     "SubstitutionRecord",
-        //     id.ToString(),
-        //     JsonSerializer.Serialize(new { substitution.Date }),
-        //     null);
+        // Audit logging
+        await _auditService.LogAsync(
+            "DELETE",
+            "SubstitutionRecord",
+            id.ToString(),
+            JsonSerializer.Serialize(new { substitution.Date }),
+            null);
 
         TempData["Success"] = "Substitution deleted successfully.";
         return RedirectToPage();

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Plannify.Application.Contracts;
 using Plannify.Data;
 using Plannify.Domain.Entities;
+using Plannify.Services;
 using System.Text.Json;
 
 namespace Plannify.Pages.Admin.Timetable;
@@ -15,12 +16,14 @@ public class CreateModel : PageModel
     private readonly AppDbContext _context;
     private readonly IConflictDetectorService _conflictDetector;
     private readonly ITimetableSlotService _timetableSlotService;
+    private readonly AuditService _auditService;
 
-    public CreateModel(AppDbContext context, IConflictDetectorService conflictDetector, ITimetableSlotService timetableSlotService)
+    public CreateModel(AppDbContext context, IConflictDetectorService conflictDetector, ITimetableSlotService timetableSlotService, AuditService auditService)
     {
         _context = context;
         _conflictDetector = conflictDetector;
         _timetableSlotService = timetableSlotService;
+        _auditService = auditService;
     }
 
     [BindProperty]
@@ -146,28 +149,28 @@ public class CreateModel : PageModel
         _context.TimetableSlots.Add(slot);
         await _context.SaveChangesAsync();
 
-        // Audit log - TODO: implement via audit service
+        // Audit log
         var note = Input.IgnoreConflicts && conflicts.Count > 0
             ? $"Saved with conflicts: {string.Join(", ", conflicts)}"
             : "Slot created successfully";
 
-        // await _auditService.LogAsync(
-        //     "CREATE",
-        //     "TimetableSlot",
-        //     slot.Id.ToString(),
-        //     null,
-        //     JsonSerializer.Serialize(new
-        //     {
-        //         slot.Day,
-        //         slot.StartTime,
-        //         slot.EndTime,
-        //         slot.SlotType,
-        //         ClassId = Input.ClassBatchId,
-        //         slot.TeacherId,
-        //         slot.SubjectId,
-        //         slot.RoomId,
-        //         note
-        //     }));
+        await _auditService.LogAsync(
+            "CREATE",
+            "TimetableSlot",
+            slot.Id.ToString(),
+            null,
+            JsonSerializer.Serialize(new
+            {
+                slot.Day,
+                slot.StartTime,
+                slot.EndTime,
+                slot.SlotType,
+                ClassId = Input.ClassBatchId,
+                slot.TeacherId,
+                slot.SubjectId,
+                slot.RoomId,
+                note
+            }));
 
         TempData["Success"] = "Slot added successfully.";
         return RedirectToPage(new { classId = Input.ClassBatchId, semesterId = Input.SemesterId });
@@ -192,13 +195,13 @@ public class CreateModel : PageModel
         _context.TimetableSlots.Remove(slot);
         await _context.SaveChangesAsync();
 
-        // TODO: implement audit logging via service
-        // await _auditService.LogAsync(
-        //     "DELETE",
-        //     "TimetableSlot",
-        //     id.ToString(),
-        //     JsonSerializer.Serialize(new { slot.Day, slot.StartTime, slot.EndTime, slot.SlotType }),
-        //     null);
+        // Audit logging
+        await _auditService.LogAsync(
+            "DELETE",
+            "TimetableSlot",
+            id.ToString(),
+            JsonSerializer.Serialize(new { slot.Day, slot.StartTime, slot.EndTime, slot.SlotType }),
+            null);
 
         TempData["Success"] = "Slot deleted successfully.";
         return RedirectToPage(new { classId = slot.ClassBatchId, semesterId = slot.SemesterId });

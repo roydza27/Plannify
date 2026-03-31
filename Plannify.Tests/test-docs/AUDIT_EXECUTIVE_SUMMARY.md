@@ -263,7 +263,7 @@ Week 4: Production deployment
 
 ## 📚 FULL REPORT
 
-See **ACCEPTANCE_TEST_AUDIT.md** for:
+See **Plannify.Tests/test-docs/ACCEPTANCE_TEST_AUDIT.md** for:
 - Complete requirement-by-requirement analysis
 - Detailed code references and evidence
 - Security review

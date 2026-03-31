@@ -18,15 +18,18 @@ namespace Plannify.Application.Services;
 public class TeacherService : ITeacherService
 {
     private readonly ITeacherRepository _repository;
+    private readonly ISemesterRepository _semesterRepository;
     private readonly AuditService _auditService;
     private readonly IMapper _mapper;
 
     public TeacherService(
         ITeacherRepository repository,
+        ISemesterRepository semesterRepository,
         AuditService auditService,
         IMapper mapper)
     {
         _repository = repository;
+        _semesterRepository = semesterRepository;
         _auditService = auditService;
         _mapper = mapper;
     }
@@ -327,11 +330,66 @@ public class TeacherService : ITeacherService
     }
 
     // Helper method
-    private Task<DomainSemester?> GetActiveSemesterAsync()
+    private async Task<DomainSemester?> GetActiveSemesterAsync()
     {
-        // TODO: Inject a SemesterRepository or similar
-        // For now, return null - this will be refactored
-        return Task.FromResult<DomainSemester?>(null);
+        return await _semesterRepository.GetCurrentSemesterAsync();
+    }
+
+    public async Task<Result<List<TeacherWorkloadSummaryDto>>> GetWorkloadSummaryAsync()
+    {
+        try
+        {
+            // Get active semester
+            var activeSemester = await GetActiveSemesterAsync();
+            if (activeSemester == null)
+                return Result<List<TeacherWorkloadSummaryDto>>.Failure("No active semester found");
+
+            // Get all active teachers
+            var teachers = await _repository.GetActiveAsync();
+            if (teachers == null || !teachers.Any())
+                return Result<List<TeacherWorkloadSummaryDto>>.Success(new List<TeacherWorkloadSummaryDto>());
+
+            var summaries = new List<TeacherWorkloadSummaryDto>();
+
+            foreach (var teacher in teachers)
+            {
+                // Get allocated hours for this teacher in active semester
+                var allocatedHours = await _repository.GetAllocatedHoursAsync(teacher.Id, activeSemester.Id);
+                
+                // Calculate workload percentage
+                var workloadPct = teacher.MaxWeeklyHours > 0 
+                    ? (allocatedHours / teacher.MaxWeeklyHours) * 100m 
+                    : 0m;
+
+                // Determine status (Green: 0-70%, Orange: 71-90%, Red: 91-100%)
+                var status = workloadPct switch
+                {
+                    <= 70m => "Green",
+                    <= 90m => "Orange",
+                    _ => "Red"
+                };
+
+                // Get timetable slots count for this teacher in active semester
+                var slotsCount = (teacher.TimetableSlots?.Count(s => s.SemesterId == activeSemester.Id)) ?? 0;
+
+                summaries.Add(new TeacherWorkloadSummaryDto
+                {
+                    Id = teacher.Id,
+                    Name = teacher.FullName,
+                    MaxHours = teacher.MaxWeeklyHours,
+                    AssignedHours = allocatedHours,
+                    WorkloadPercentage = workloadPct,
+                    Status = status,
+                    TimetableSlotsCount = slotsCount
+                });
+            }
+
+            return Result<List<TeacherWorkloadSummaryDto>>.Success(summaries);
+        }
+        catch (Exception ex)
+        {
+            return Result<List<TeacherWorkloadSummaryDto>>.Failure($"Error retrieving workload summary: {ex.Message}");
+        }
     }
 }
 

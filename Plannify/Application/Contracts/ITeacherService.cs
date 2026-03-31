@@ -63,4 +63,9 @@ public interface ITeacherService
     /// Get teacher's allocated hours for a semester
     /// </summary>
     Task<Result<decimal>> GetAllocatedHoursAsync(int teacherId, int semesterId);
+
+    /// <summary>
+    /// Get workload summary for all active teachers in current semester
+    /// </summary>
+    Task<Result<List<TeacherWorkloadSummaryDto>>> GetWorkloadSummaryAsync();
 }
