@@ -64,9 +64,6 @@ builder.Services.AddAutoMapper(
     typeof(SubstitutionMappingProfile)
 );
 
-// builder.Services.AddAuthentication(...)
-// builder.Services.AddAuthorizationBuilder()
-
 // Razor
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
@@ -92,9 +89,6 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-
-// app.UseAuthentication();
-// app.UseAuthorization();
 
 app.MapRazorPages();
 

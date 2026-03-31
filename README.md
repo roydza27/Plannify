@@ -4,17 +4,18 @@
 
 ## 📋 Documentation Index
 
-1. **[PROJECT_OVERVIEW.md](/docs/PROJECT_OVERVIEW.md)** - High-level project description, features, and objectives
-2. **[ARCHITECTURE.md](/docs/ARCHITECTURE.md)** - Clean Architecture design, layer responsibilities, and patterns
-3. **[SETUP_AND_BUILD.md](/docs/SETUP_AND_BUILD.md)** - Installation, environment setup, and build instructions
-4. **[DATABASE_SCHEMA.md](/docs/DATABASE_SCHEMA.md)** - Database models, relationships, and entity descriptions
-5. **[API_DOCUMENTATION.md](/docs/API_DOCUMENTATION.md)** - Service layer contracts, DTOs, and business logic
-6. **[UI_COMPONENTS.md](/docs/UI_COMPONENTS.md)** - Razor Pages, layouts, views, and UI structure
-7. **[AUTHENTICATION_AUTHORIZATION.md](/docs/AUTHENTICATION_AUTHORIZATION.md)** - User roles, permissions, and security
+1. **[DESIGN_SYSTEM.md](/docs/DESIGN_SYSTEM.md)** - "The Architectural Ledger" design specification, colors, typography, and component library
+2. **[PROJECT_OVERVIEW.md](/docs/PROJECT_OVERVIEW.md)** - High-level project description, features, and objectives
+3. **[ARCHITECTURE.md](/docs/ARCHITECTURE.md)** - Clean Architecture design, layer responsibilities, and patterns
+4. **[SETUP_AND_BUILD.md](/docs/SETUP_AND_BUILD.md)** - Installation, environment setup, and build instructions
+5. **[DATABASE_SCHEMA.md](/docs/DATABASE_SCHEMA.md)** - Database models, relationships, and entity descriptions
+6. **[API_DOCUMENTATION.md](/docs/API_DOCUMENTATION.md)** - Service layer contracts, DTOs, and business logic
+7. **[UI_COMPONENTS.md](/docs/UI_COMPONENTS.md)** - Razor Pages, layouts, views, and UI structure
 8. **[FEATURES.md](/docs/FEATURES.md)** - Detailed feature specifications and use cases
 9. **[DEPLOYMENT.md](/docs/DEPLOYMENT.md)** - Production deployment guide
 10. **[TROUBLESHOOTING.md](/docs/TROUBLESHOOTING.md)** - Common issues and solutions
 11. **[DEVELOPER_GUIDE.md](/docs/DEVELOPER_GUIDE.md)** - Development best practices and conventions
+12. **[DOCUMENTATION_SUMMARY.md](/docs/DOCUMENTATION_SUMMARY.md)** - Complete documentation index and statistics
 
 ---
 
@@ -42,9 +43,9 @@ dotnet build
 dotnet run
 ```
 
-Default credentials:
-- **Email**: admin@timegrid.com
-- **Password**: Admin@123
+Default admin account:  
+- **Email**: admin@plannify.local
+- **Role**: Admin
 
 Access the application at: `https://localhost:5001` (or configured HTTPS port)
 

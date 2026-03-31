@@ -2,7 +2,25 @@
 
 ## 🎨 Razor Pages & UI Structure
 
-This document provides comprehensive documentation of all Razor Pages, layouts, and UI components in Plannify.
+This document provides comprehensive documentation of all Razor Pages, layouts, and UI components in Plannify. **All component styling adheres to the Design System: "The Architectural Ledger" (see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)).**
+
+---
+
+## 📐 Design System Reference
+
+🔗 See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for:
+- Complete color palette and surface philosophy
+- Typography scale and font families
+- Elevation and shadow specifications
+- Button, sidebar, slot badge, and card component specifications
+- "Do's and Don'ts" guidelines
+- Implementation checklist
+
+**Key Design Tokens**:
+- Primary: `#4f7ef8` | Primary Deep: `#2d5cd4`
+- Sidebar: `#1e2433` | Canvas: `#f4f6fb` | Card: `#ffffff`
+- Text Primary: `#1a2035` | Text Secondary: `#8b95b0`
+- Success: `#22c55e` | Warning: `#f59e0b` | Danger: `#ef4444`
 
 ---
 
@@ -12,14 +30,14 @@ This document provides comprehensive documentation of all Razor Pages, layouts, 
 
 ```
 _Layout.cshtml (Base Layout)
-├── _Header.cshtml (Navigation)
-├── _Sidebar.cshtml (Menu)
+├── _Header.cshtml (Navigation) — Sticky white with glassmorphism blur
+├── _Sidebar.cshtml (Menu) — Fixed 220px, #1e2433 dark anchor
 ├── _ViewStart.cshtml (Auto-applies layout)
 └── _ViewImports.cshtml (Global directives)
 
 _AdminLayout.cshtml (Admin Dashboard)
-├── Admin headers
-├── Admin navigation
+├── Admin headers (DM Sans, 700 weight)
+├── Admin navigation (150% focus on active state)
 └── Audit trail footer
 ```
 
@@ -167,11 +185,11 @@ _AdminLayout.cshtml (Admin Dashboard)
 | Workload | Workload percentage | Color-coded |
 | Actions | Edit/Delete/Profile | |
 
-**Workload Color Coding**:
+**Workload Color Coding** (Per Design System):
 ```css
-.workload-green { background-color: #28a745; } /* 0-70% */
-.workload-orange { background-color: #ffc107; } /* 71-90% */
-.workload-red { background-color: #dc3545; } /* 91-100% */
+.workload-green { background-color: #22c55e; } /* 0-70% - Vibrant Green (Success) */
+.workload-orange { background-color: #f59e0b; } /* 71-90% - Amber (Warning) */
+.workload-red { background-color: #ef4444; } /* 91-100% - Red (Danger) */
 ```
 
 **Teacher Profile Modal**:
@@ -271,13 +289,32 @@ _AdminLayout.cshtml (Admin Dashboard)
 
 **Layout**: Grid with days × time slots
 
-**Color Coding** (by slot type):
+**Color Coding** (by slot type — Per Design System):
 ```css
-.slot-theory { background-color: #ffffff; }     /* White */
-.slot-lab { background-color: #e8f4f8; }        /* Light blue */
-.slot-practical { background-color: #f0f0f0; }  /* Light gray */
-.slot-gap { background-color: #f0f0f0; }        /* Empty slot */
+/* All slots use soft-fill + ghost border approach */
+.slot-theory { 
+    background-color: #dcfce7; /* Soft green fill */
+    border: 1px solid #22c55e; /* Ghost border */
+    border-radius: 99px;
+}
+.slot-lab { 
+    background-color: #dbeafe; /* Soft blue fill */
+    border: 1px solid #3b82f6; /* Ghost border */
+    border-radius: 99px;
+}
+.slot-practical { 
+    background-color: #fef3c7; /* Soft amber fill */
+    border: 1px solid #f59e0b; /* Ghost border */
+    border-radius: 99px;
+}
+.slot-gap { 
+    background-color: #f1f5f9; /* Soft slate fill */
+    border: 1px solid #94a3b8; /* Ghost border */
+    border-radius: 99px;
+}
 ```
+
+Note: Pill shape (`border-radius: 99px`) provides high visual distinction. See DESIGN_SYSTEM.md §5.3.
 
 **Grid Structure**:
 ```html
