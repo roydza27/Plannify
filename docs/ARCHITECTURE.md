@@ -173,14 +173,8 @@ public class TeacherRepository : ITeacherRepository
 ```
 Pages/
 ├── _Layout.cshtml          # Main layout
-├── _AuthLayout.cshtml      # Auth pages layout
 ├── _ViewImports.cshtml     # Global directives
 ├── _ViewStart.cshtml       # Page initialization
-├── Account/                # Authentication pages
-│   ├── Login/
-│   ├── Logout/
-│   ├── ChangePassword/
-│   └── AccessDenied/
 ├── Admin/                  # Admin dashboard
 │   ├── Dashboard/
 │   ├── Departments/

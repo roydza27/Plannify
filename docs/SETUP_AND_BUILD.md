@@ -58,21 +58,8 @@ dotnet run
 On first run:
 - Database (`timegrid.db`) is automatically created
 - Tables are generated from DbContext configuration
-- Seed data is inserted (admin user, sample data)
+- Seed data is inserted (sample academic data)
 - Application starts on `https://localhost:5001` (or configured port)
-
----
-
-## 🔐 Default Credentials
-
-After initial setup, login with:
-
-```
-Email: admin@timegrid.com
-Password: Admin@123
-```
-
-⚠️ **Important**: Change this password immediately after first login!
 
 ---
 
@@ -107,7 +94,6 @@ Plannify/
 │   ├── Models/                    # Legacy models (being refactored)
 │   │
 │   ├── Pages/                     # Razor Pages (UI)
-│   │   ├── Account/               # Authentication pages
 │   │   ├── Admin/                 # Admin pages
 │   │   ├── Shared/                # Shared layouts
 │   │   └── _Layout.cshtml         # Main layout

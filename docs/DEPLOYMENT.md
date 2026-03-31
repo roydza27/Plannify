@@ -579,17 +579,13 @@ while true; do ps aux | grep plannify | grep -v grep; sleep 60; done
 # 1. Check application running
 curl -I https://plannify.yourdomain.com/
 
-# 2. Test login
-curl -X POST https://plannify.yourdomain.com/auth/login \
-  -d "email=admin@timegrid.com&password=..."
-
-# 3. Verify database connectivity
+# 2. Verify database connectivity
 # Access admin panel and check master data
 
-# 4. Check logs for errors
+# 3. Check logs for errors
 grep ERROR /var/log/plannify/*.log
 
-# 5. Monitor for 24 hours
+# 4. Monitor for 24 hours
 # Watch for memory leaks, crashes, etc.
 ```
 

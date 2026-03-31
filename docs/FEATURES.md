@@ -30,7 +30,7 @@ This document provides comprehensive documentation of all Plannify features, use
 - Track department location
 - View associated teachers, subjects, and classes
 
-**User Access**: SuperAdmin only
+**User Access**: Admin
 
 **Business Rules**:
 - Department code must be unique
@@ -68,7 +68,7 @@ SuperAdmin → Creates Department
 - Link to ApplicationUser for system access
 - Color-coded workload status
 
-**User Access**: SuperAdmin (create/edit/delete), Admin/HOD (view)
+**User Access**: Admin
 
 **Workload Status Colors**:
 - 🟢 **Green**: 0-70% (Normal)
@@ -82,14 +82,12 @@ Workload % = (Assigned Hours per Week / Hours Per Week) × 100
 
 **Workflow**:
 ```
-SuperAdmin → Add Teacher
+Admin → Add Teacher
   ├─ Enter name and email
   ├─ Select department
   ├─ Enter employee ID
   ├─ Set hours per week
-  ├─ System calculates workload
-  └─ Optional: Link to ApplicationUser
-     └─ Teacher can login to system
+  └─ System calculates workload
 ```
 
 **Business Rules**:
@@ -111,7 +109,7 @@ SuperAdmin → Add Teacher
 - Check availability for time slots
 - AJAX endpoint for real-time availability checking
 
-**User Access**: SuperAdmin (create/edit/delete), Admin/HOD (view)
+**User Access**: Admin
 
 **Room Types**:
 - Classroom - Standard teaching space
@@ -122,7 +120,7 @@ SuperAdmin → Add Teacher
 
 **Workflow**:
 ```
-SuperAdmin → Add Room
+Admin → Add Room
   ├─ Enter code (e.g., "A101")
   ├─ Enter name
   ├─ Specify capacity
@@ -170,7 +168,7 @@ fetch('/api/rooms/check-availability', {
 - Track credit hours
 - Multi-filter support (Department, Type, Semester)
 
-**User Access**: SuperAdmin (create/edit/delete), All authenticated (view)
+**User Access**: Admin (all operations)
 
 **Subject Types**:
 - Theory - Lecture-based
@@ -182,7 +180,7 @@ fetch('/api/rooms/check-availability', {
 
 **Workflow**:
 ```
-SuperAdmin → Add Subject
+Admin → Add Subject
   ├─ Enter code (e.g., "CS301")
   ├─ Enter name
   ├─ Specify credits (e.g., 3.0)
@@ -220,11 +218,9 @@ Display subjects filtered by:
 - Generate timetables by class
 - Link to student enrollment
 
-**User Access**: SuperAdmin (create/edit/delete), Admin (view)
-
 **Workflow**:
 ```
-SuperAdmin → Add Class Batch
+Admin → Add Class Batch
   ├─ Enter code (e.g., "CSE-A-3B")
   ├─ Enter name (e.g., "3rd Year CSE-A Batch")
   ├─ Set capacity (number of students)
@@ -260,17 +256,15 @@ CSE      -    A     -   3    B
 - Auto-deactivate previous years
 - Associate semesters
 
-**User Access**: SuperAdmin only
-
 **Workflow**:
 ```
-SuperAdmin → Create Academic Year
+Admin → Create Academic Year
   ├─ Enter code (e.g., "2024-25")
   ├─ Set start date (e.g., Aug 1, 2024)
   ├─ Set end date (e.g., Jul 31, 2025)
   ├─ System validates date range
   ├─ Save year
-  └─ SuperAdmin activates year
+  └─ Admin activates year
      └─ Previous year auto-deactivated
         └─ System updates active semester filter
 ```
@@ -299,8 +293,6 @@ SuperAdmin → Create Academic Year
 - Link to academic year
 - Associate classes and subjects
 
-**User Access**: SuperAdmin only
-
 **Typical Structure**:
 ```
 Academic Year 2024-25
@@ -310,14 +302,14 @@ Academic Year 2024-25
 
 **Workflow**:
 ```
-SuperAdmin → Create Semester
+Admin → Create Semester
   ├─ Enter code (e.g., "SEM1")
   ├─ Enter name (e.g., "Semester 1 - Winter 2024")
   ├─ Set start date (Aug 1, 2024)
   ├─ Set end date (Dec 31, 2024)
   ├─ Select academic year
   ├─ System validates within year bounds
-  └─ SuperAdmin activates semester
+  └─ Admin activates semester
      └─ Previous semester auto-deactivated
         └─ Timetables refiltered
 ```
@@ -341,8 +333,6 @@ SuperAdmin → Create Semester
 - Support multiple slot types
 - Lab session grouping
 - Real-time conflict detection
-
-**User Access**: Admin, HOD (create), All authenticated (view)
 
 **Slot Structure**:
 ```

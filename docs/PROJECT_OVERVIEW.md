@@ -51,13 +51,6 @@ To provide educational institutions with a robust, scalable platform that:
 - Workload analytics per teacher
 - Audit logs tracking all system operations
 
-### 6. **Role-Based Access Control**
-- SuperAdmin role for master data management
-- Admin role for timetable operations
-- HOD role for department-level scheduling
-- Teacher role for read-only access
-- Secure authentication with session management
-
 ---
 
 ## 🎓 Academic Model
@@ -212,9 +205,8 @@ This documentation suite includes:
 2. **Database Schema** - Complete entity and relationship documentation
 3. **API Documentation** - Service layer contracts and DTOs
 4. **UI Components** - Razor Pages and layout documentation
-5. **Security & Authentication** - User roles and permissions
-6. **Setup & Deployment** - Installation and production deployment
-7. **Developer Guide** - Best practices and contribution guidelines
+5. **Setup & Deployment** - Installation and production deployment
+6. **Developer Guide** - Best practices and contribution guidelines
 
 ---
 
@@ -236,7 +228,6 @@ This documentation suite includes:
 3. **Performance** - Fast response times and efficient resource usage
 4. **Scalability** - Design that grows with institutional needs
 5. **Maintainability** - Clean code and comprehensive documentation
-6. **Security** - Role-based access and secure authentication
 
 ---
 

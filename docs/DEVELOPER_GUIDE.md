@@ -490,27 +490,6 @@ public async Task<Result<TeacherDto>> CreateAsync(CreateTeacherRequest request)
 }
 ```
 
-### Authorization Checks
-
-```csharp
-// In Razor Pages
-[Authorize(Roles = "Admin,SuperAdmin")]
-public class EditModel : PageModel
-{
-    // Only admins can access
-}
-
-// In Services
-public async Task<Result<Unit>> DeleteAsync(int id)
-{
-    // Optional: Check authorization in service too
-    if (!_currentUser.IsAdmin())
-        return Result<Unit>.Failure("Only admins can delete teachers");
-    
-    // Proceed...
-}
-```
-
 ---
 
 ## 📊 Performance Guidelines

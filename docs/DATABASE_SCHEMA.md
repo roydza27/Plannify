@@ -275,6 +275,7 @@ Plannify uses **SQLite** as its primary database, providing lightweight, file-ba
 - End date must be after start date
 - Cannot have overlapping years
 - Cannot delete if semesters are assigned
+- Admin manages all academic years
 
 ---
 

@@ -63,22 +63,7 @@
 - Error handling and messages
 - Service registration in DI container
 
-### 6. **AUTHENTICATION_AUTHORIZATION.md** - Security & Access Control
-- ASP.NET Core Identity framework overview
-- 4 user roles with permissions matrix:
-  - SuperAdmin (System administrator)
-  - Admin (Timetable operations)
-  - HOD (Department head)
-  - Teacher (Read-only access)
-- Login/logout workflows
-- Session management (8-hour timeout, sliding expiration)
-- Password policy requirements
-- Authorization attributes and patterns
-- Audit trail integration
-- Compliance and security best practices
-- Troubleshooting authentication issues
-
-### 7. **FEATURES.md** - Detailed Feature Specifications
+### 6. **FEATURES.md** - Detailed Feature Specifications
 - 7 major feature categories:
   1. Master Data Management (5 features)
   2. Academic Calendar Management (2 features)
@@ -92,7 +77,7 @@
 - Use cases and examples
 - Advanced workflows
 
-### 8. **SETUP_AND_BUILD.md** - Installation & Development
+### 7. **SETUP_AND_BUILD.md** - Installation & Development
 - Prerequisites and system requirements
 - Step-by-step installation
 - Project structure organization
@@ -104,7 +89,7 @@
 - Docker deployment setup
 - Common troubleshooting
 
-### 9. **DEPLOYMENT.md** - Production Deployment
+### 8. **DEPLOYMENT.md** - Production Deployment
 - Pre-deployment checklist
 - 3 deployment strategies:
   1. Standalone Server
@@ -122,11 +107,10 @@
 - Performance baselines
 - Post-deployment verification
 
-### 10. **TROUBLESHOOTING.md** - Common Issues & Solutions
-- 30+ documented issues with solutions
+### 9. **TROUBLESHOOTING.md** - Common Issues & Solutions
+- 25+ documented issues with solutions
 - Critical issues (application won't start, database connection failed)
 - Build issues (NuGet errors, namespace collisions, compilation warnings)
-- Authentication issues (login problems, session expiration)
 - Data issues (missing master data, circular references)
 - UI/Frontend issues (CSS loading, modals)
 - Timetable scheduling issues (slots not saving, conflicts not detected)
@@ -134,27 +118,25 @@
 - Export/Report issues (PDF failures)
 - Debugging tips and database debugging
 
-### 11. **DEVELOPER_GUIDE.md** - Development Standards
+### 10. **DEVELOPER_GUIDE.md** - Development Standards
 - Code organization & folder structure
 - Comprehensive naming conventions
 - Architecture patterns and the 10-step feature pattern
 - C# code style guidelines (spacing, comments, null handling)
 - Database access patterns with EF Core
 - Unit testing standards and patterns
-- Security best practices (input validation, authorization)
+- Input validation best practices
 - Performance guidelines (query optimization, caching)
 - Documentation standards (commit messages, PR template, code comments)
 - Performance checklist before committing
 - Code review checklist
 - Branching strategy (Gitflow)
 
-### 12. **UI_COMPONENTS.md** - Razor Pages & UI Structure
+### 11. **UI_COMPONENTS.md** - Razor Pages & UI Structure
 - Layout architecture and hierarchy
 - Shared layouts documentation:
   - _Layout.cshtml (main layout)
-  - _AuthLayout.cshtml (auth pages)
   - _AdminLayout.cshtml (admin pages)
-- Authentication pages (Login, ChangePassword, AccessDenied)
 - Admin dashboard with statistics and alerts
 - Master data management pages:
   - Departments, Teachers, Subjects, Rooms
@@ -215,13 +197,6 @@
 - ✅ Form structures and validations
 - ✅ Modal dialogs and interactions
 - ✅ Code examples for common components
-
-### Security & Authentication
-- ✅ Role-based access control
-- ✅ Authentication workflows
-- ✅ Authorization patterns
-- ✅ Password policies
-- ✅ Audit logging
 
 ### Deployment & Operations
 - ✅ Installation procedures
@@ -308,20 +283,18 @@ The documentation should be updated when:
 - Code examples are tested and verified
 - Architecture patterns are industry-standard
 - Deployment procedures are production-tested
-- Security recommendations follow OWASP guidelines
 - Performance guidelines are data-driven
 
 ---
 
 ## ✅ Quality Assurance
 
-✅ All 12 documentation files created  
+✅ All 11 documentation files created  
 ✅ Comprehensive coverage of all major areas  
-✅ 50,000+ words of detailed documentation  
+✅ 45,000+ words of detailed documentation  
 ✅ 150+ code examples provided  
 ✅ All business workflows documented  
-✅ Security and compliance sections included  
-✅ Troubleshooting guide with 30+ issues  
+✅ Troubleshooting guide with 25+ issues  
 ✅ Production deployment guide with 3 strategies  
 ✅ Developer standards and best practices documented  
 

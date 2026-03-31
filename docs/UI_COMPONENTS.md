@@ -17,9 +17,6 @@ _Layout.cshtml (Base Layout)
 ├── _ViewStart.cshtml (Auto-applies layout)
 └── _ViewImports.cshtml (Global directives)
 
-_AuthLayout.cshtml (Auth Pages Only)
-└── Login, Logout, ChangePassword, AccessDenied
-
 _AdminLayout.cshtml (Admin Dashboard)
 ├── Admin headers
 ├── Admin navigation
@@ -53,97 +50,6 @@ _AdminLayout.cshtml (Admin Dashboard)
     Layout = "_Layout";
 }
 ```
-
-### `_AuthLayout.cshtml` - Authentication Layout
-
-**Purpose**: Layout for login, logout, and access denied pages
-
-**Characteristics**:
-- Minimal layout (no sidebar)
-- Centered form presentation
-- No navigation menu
-- Focus on form
-
-**Pages Using**:
-- Account/Login/Index
-- Account/Logout/Index
-- Account/AccessDenied
-- Account/ChangePassword/Index
-
----
-
-## 🔐 Authentication Pages
-
-### `Pages/Account/Login/Index.cshtml`
-
-**Purpose**: User login interface
-
-**Elements**:
-```html
-<div class="login-container">
-    <form method="post" class="login-form">
-        <!-- Email input -->
-        <div class="mb-3">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" required>
-        </div>
-        
-        <!-- Password input -->
-        <div class="mb-3">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required>
-        </div>
-        
-        <!-- Remember me -->
-        <div class="form-check mb-3">
-            <input type="checkbox" id="rememberMe" name="rememberMe">
-            <label for="rememberMe">Remember me</label>
-        </div>
-        
-        <!-- Submit button -->
-        <button type="submit" class="btn btn-primary w-100">Login</button>
-    </form>
-    
-    <!-- Error display -->
-    @if (!ViewData.ModelState.IsValid)
-    {
-        <div class="alert alert-danger">
-            @Html.ValidationSummary()
-        </div>
-    }
-</div>
-```
-
-**Features**:
-- Email and password validation
-- "Remember me" checkbox
-- Error message display
-- Responsive form layout
-
-**Workflow**:
-1. User enters email and password
-2. Form submits to login handler
-3. ASP.NET Identity validates credentials
-4. On success: Redirect to dashboard
-5. On failure: Show error, allow retry
-6. After 5 failures: Account locked for 5 minutes
-
----
-
-### `Pages/Account/ChangePassword/Index.cshtml`
-
-**Purpose**: Allow users to change their password
-
-**Form Elements**:
-- Current password field
-- New password field (with requirements)
-- Confirm password field
-- Submit button
-
-**Validation Rules**:
-- Current password matches
-- New password meets policy (8+ chars, uppercase, lowercase, number, special)
-- Passwords match
 
 ---
 
@@ -198,7 +104,7 @@ _AdminLayout.cshtml (Admin Dashboard)
 
 ### `Pages/Admin/Departments/Index.cshtml`
 
-**Purpose**: CRUD operations for departments
+**Purpose**: CRUD operations for departments (Admin only)
 
 **Table Columns**:
 | Column | Content |
